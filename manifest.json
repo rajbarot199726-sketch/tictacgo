@@ -1,0 +1,11 @@
+{
+  "manifest_version": 3,
+  "name": "TicTacGo Remote Play",
+  "version": "1.1.0",
+  "description": "Play tic-tac-toe with a friend on another PC using shareable connection codes directly in the extension popup.",
+  "action": {
+    "default_title": "Open TicTacGo",
+    "default_popup": "game.html"
+  },
+  "permissions": []
+}
