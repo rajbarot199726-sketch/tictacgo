@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>TicTacGo Remote Play</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="hero-card">
+        <div>
+          <p class="eyebrow">Browser extension</p>
+          <h1>TicTacGo Remote Play</h1>
+          <p class="subtitle">
+            Connect two PCs with shareable setup codes, then play tic-tac-toe in real time.
+          </p>
+        </div>
+        <div class="badge">WebRTC data channel</div>
+      </header>
+
+      <section class="panel connection-panel">
+        <div class="stack gap-sm">
+          <h2>Connection setup</h2>
+          <p class="help-text">
+            This extension uses manual copy-and-paste signaling. The host sends an offer code, the guest replies with an answer code, and then the match starts.
+          </p>
+        </div>
+
+        <div class="connection-actions two-column">
+          <div class="step-card">
+            <span class="step-number">1</span>
+            <h3>Host a match</h3>
+            <p>Create an invite code and send it to your friend.</p>
+            <button id="create-btn" class="primary">Create invite code</button>
+          </div>
+
+          <div class="step-card">
+            <span class="step-number">2</span>
+            <h3>Join a match</h3>
+            <p>Paste the host's invite code to generate your answer code.</p>
+            <textarea id="join-code" rows="5" placeholder="Paste host invite code here"></textarea>
+            <button id="join-btn">Generate answer code</button>
+          </div>
+        </div>
+
+        <div class="connection-actions two-column lower-grid">
+          <div class="step-card">
+            <span class="step-number">3</span>
+            <h3>Your code to share</h3>
+            <p id="share-code-help" class="help-text">Create or join a match to generate a code.</p>
+            <textarea id="generated-code" rows="7" readonly placeholder="Your generated code appears here"></textarea>
+            <button id="copy-code-btn" class="ghost" disabled>Copy code</button>
+          </div>
+
+          <div class="step-card">
+            <span class="step-number">4</span>
+            <h3>Host: finish setup</h3>
+            <p>After your friend sends back their answer code, paste it here.</p>
+            <textarea id="answer-code" rows="5" placeholder="Paste guest answer code here"></textarea>
+            <button id="apply-answer-btn">Connect answer code</button>
+          </div>
+        </div>
+
+        <div class="session-grid">
+          <div class="session-box">
+            <span class="label">Role</span>
+            <strong id="role-status">Not selected</strong>
+          </div>
+          <div class="session-box">
+            <span class="label">Connection status</span>
+            <strong id="connection-status">Offline</strong>
+          </div>
+          <div class="session-box">
+            <span class="label">Your symbol</span>
+            <strong id="player-symbol">—</strong>
+          </div>
+          <div class="session-box">
+            <span class="label">Current turn</span>
+            <strong id="turn-status">Waiting for match</strong>
+          </div>
+        </div>
+      </section>
+
+      <section class="game-layout">
+        <section class="panel board-panel">
+          <div class="board-header">
+            <div>
+              <h2>Board</h2>
+              <p id="board-message" class="help-text">Create or join a match to begin.</p>
+            </div>
+            <div class="board-controls">
+              <button id="reset-btn" class="ghost" disabled>New round</button>
+              <button id="disconnect-btn" class="ghost" disabled>Disconnect</button>
+            </div>
+          </div>
+          <div id="board" class="board" aria-label="tic tac toe board"></div>
+        </section>
+
+        <aside class="panel notes-panel">
+          <h2>How to connect</h2>
+          <ol>
+            <li>Host clicks <strong>Create invite code</strong> and shares it.</li>
+            <li>Guest pastes that invite code and clicks <strong>Generate answer code</strong>.</li>
+            <li>Guest sends the answer code back to the host.</li>
+            <li>Host pastes the answer code and clicks <strong>Connect answer code</strong>.</li>
+          </ol>
+          <p class="help-text">
+            Keep this popup open while playing. If the popup closes, the live connection ends and you will need to reconnect.
+          </p>
+          <div class="status-log">
+            <span class="label">Activity</span>
+            <ul id="activity-log"></ul>
+          </div>
+        </aside>
+      </section>
+    </main>
+
+    <script src="game.js"></script>
+  </body>
+</html>
